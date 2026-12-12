@@ -15,17 +15,25 @@ Validar o cliente upstream, destinado ao Askey RTF8225VW, em outros modelos/firm
 
 ## Execução
 
-No PowerShell, a partir da raiz do fork na branch dev (Python 3.10+):
+Na raiz do fork, com Conda e GNU Make disponíveis no PATH (PowerShell ou Linux):
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe probe_gpon.py --ip 192.168.0.1 --usuario admin
+```sh
+make setup
+make doctor
+make check
+make probe IP=192.168.15.1
 ```
 
-Substitua o endereço pelo IP de gerenciamento real do seu modem. A senha é solicitada interativamente.
+O ambiente `modem-vivo` usa Python 3.12 e uv, instalados pelo Conda. As dependências de `requirements.txt` são instaladas exclusivamente por `uv pip install --python`, apontando para o interpretador efetivo do ambiente. Não há venv nem necessidade de ativar o ambiente manualmente. `make setup` também atualiza um ambiente existente; `make install` reinstala/atualiza as dependências conforme o requirements.
 
-No Linux, use `python3 -m venv .venv` e `.venv/bin/python` nos comandos equivalentes.
+O endereço padrão é 192.168.15.1, configurável por IP. O usuário padrão é admin, configurável por USUARIO. A senha é solicitada interativamente; não use redirecionamentos no target probe. Se o terminal/Conda não preservar o TTY, execute diretamente:
+
+```sh
+conda activate modem-vivo
+python probe_gpon.py --ip 192.168.15.1 --usuario admin
+```
+
+Para escolher outro ambiente, use `make setup ENV=outro-nome` e a mesma variável nos demais targets.
 
 ## Critérios de aceite
 

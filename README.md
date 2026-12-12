@@ -66,12 +66,23 @@ Também é possível usar variáveis de ambiente:
 
 ## Uso
 
-```bash
-python3 -m venv .venv
-. .venv/bin/activate
-pip install -r requirements.txt
+Para desenvolvimento neste fork, use Conda e GNU Make:
+
+```sh
+make setup
+make doctor
+make check
+make probe IP=192.168.15.1
+```
+
+O Makefile usa o ambiente Conda `modem-vivo` (Python 3.12) e instala `requirements.txt` via uv. Consulte [a documentação da homologação GPON](docs/gpon-discovery.md). O coletor completo original continua disponível para uso local:
+
+```sh
+conda activate modem-vivo
 python -m modem_vivo.cli --config config.json
 ```
+
+A CLI completa pode retornar identificadores de rede e dados sensíveis; não compartilhe a saída integral.
 
 ## Serviço HTTP Local
 
