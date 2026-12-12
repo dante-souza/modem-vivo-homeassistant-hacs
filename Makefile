@@ -28,7 +28,7 @@ env:
 	$(CONDA) env update --name "$(ENV)" --file environment.yml
 
 install:
-	$(RUN) python -c "import sys, subprocess; subprocess.check_call(['uv', 'pip', 'install', '--python', sys.executable, '-r', 'requirements.txt'])"
+	$(RUN) uv pip install -r requirements.txt
 
 doctor:
 	$(CONDA) --version
@@ -38,7 +38,7 @@ doctor:
 
 check:
 	$(RUN) python -m compileall -q modem_vivo custom_components/modem_vivo probe_gpon.py
-	$(RUN) python -c "import sys, subprocess; subprocess.check_call(['uv', 'pip', 'check', '--python', sys.executable])"
+	$(RUN) uv pip check
 
 probe:
 	$(RUN) python probe_gpon.py --ip "$(IP)" --usuario "$(USUARIO)"

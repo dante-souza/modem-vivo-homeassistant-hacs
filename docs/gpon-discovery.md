@@ -24,7 +24,7 @@ make check
 make probe IP=192.168.15.1
 ```
 
-O ambiente `modem-vivo` usa Python 3.12 e uv, instalados pelo Conda. As dependências de `requirements.txt` são instaladas exclusivamente por `uv pip install --python`, apontando para o interpretador efetivo do ambiente. Não há venv nem necessidade de ativar o ambiente manualmente. `make setup` também atualiza um ambiente existente; `make install` reinstala/atualiza as dependências conforme o requirements.
+O ambiente `modem-vivo` usa Python 3.12 e uv, instalados pelo Conda. As dependências de `requirements.txt` são instaladas exclusivamente por `uv pip install -r requirements.txt` executado por `conda run`, que ativa o ambiente e define `CONDA_PREFIX`. Não há venv nem necessidade de ativar o ambiente manualmente. `make setup` também atualiza um ambiente existente; `make install` reinstala/atualiza as dependências conforme o requirements.
 
 O endereço padrão é 192.168.15.1, configurável por IP. O usuário padrão é admin, configurável por USUARIO. A senha é solicitada interativamente; não use redirecionamentos no target probe. Se o terminal/Conda não preservar o TTY, execute diretamente:
 
