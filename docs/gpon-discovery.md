@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-Validar o cliente upstream, destinado ao Askey RTF8225VW, em outros modelos/firmwares Askey, incluindo o candidato RTF8115VW. Compatibilidade não confirmada. Não instalar HACS nem iniciar coleta periódica nesta fase.
+Validar o cliente upstream, destinado ao Askey RTF8225VW, em outros modelos/firmwares Askey, incluindo o RTF8115VW. A primeira coleta GPON nesse modelo foi bem-sucedida; a compatibilidade integral ainda não foi verificada. Não instalar HACS nem iniciar coleta periódica nesta fase.
 
 ## Limites
 
@@ -43,4 +43,27 @@ Códigos de saída: 0 = modelo, flag GPON e ambos os níveis ópticos reconhecid
 
 ## Estado
 
-Aguardando primeira execução no modem real. Nenhuma compatibilidade adicional ou métrica física foi validada.
+### 2026-12-12 — Primeira coleta real bem-sucedida
+
+Ambiente: Windows, PowerShell 7.6.11, Conda `modem-vivo-homeassistant-hacs`, Python 3.14.10. O environment.yml permanece com Python 3.12 como versão de criação; não foi necessário alterar o ambiente existente.
+
+| Comando | Resultado observado |
+| --- | --- |
+| make install | uv selecionou o ambiente Conda correto; instalou cinco dependências |
+| make check | compileall sem erros; uv pip check verificou seis pacotes compatíveis |
+| make probe | autenticação e coleta concluídas; gpon_probe_complete = true |
+
+Identificação confirmada: Askey RTF8115VW, hardware REV5, firmware BR_SV_g14.17_RTF_TEF001_V9.21_V023. Estado GPON OPERATION (O5), gpon_up e ppp_up verdadeiros. RX e TX foram extraídos como valores numéricos em dBm. Todos os sete marcadores esperados estavam presentes: model, gponUp, gponStatus_or_gponSt, opticalPower, gponSn, ethIntfSts e wlanIntfSts.
+
+Não houve necessidade de modificar a autenticação ou os parsers originais utilizados pela sonda. A saída foi fornecida pelo operador após execução local. Por privacidade, não foram publicados valores ópticos específicos, endereço de gerenciamento local, caminhos pessoais ou identificadores de rede.
+
+Dependências observadas: certifi 2026.11.20, charset-normalizer 3.5.3, idna 3.22, requests 2.34.2, urllib3 2.8.0. São versões observadas, não um lockfile.
+
+### Pendências
+
+- Comparar os valores ópticos com a interface web no mesmo intervalo de coleta.
+- Validar os contadores Ethernet e Wi-Fi, não apenas a presença dos marcadores.
+- Verificar campos adicionais disponíveis e comportamento de sessão/expiração.
+- Validar repetibilidade e polling controlado antes de integrar telemetria contínua.
+- Não inferir limites de potência óptica específicos sem especificação do equipamento.
+- HACS, cliente completo e comportamento em outros firmwares não foram homologados neste teste.

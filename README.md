@@ -64,6 +64,10 @@ Também é possível usar variáveis de ambiente:
 - `VIVO_MODEM_USUARIO`
 - `VIVO_MODEM_SENHA`
 
+## Compatibilidade observada neste fork
+
+A sonda GPON foi executada com sucesso em um Askey RTF8115VW REV5 (firmware BR_SV_g14.17_RTF_TEF001_V9.21_V023), em 2026-12-12. A autenticação, os estados GPON/PPP e a leitura de potência óptica RX/TX funcionaram. Isso não representa homologação integral da integração HACS ou do coletor completo. Veja [o registro de homologação](docs/gpon-discovery.md#estado).
+
 ## Uso
 
 Para desenvolvimento neste fork, use Conda e GNU Make:
