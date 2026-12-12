@@ -11,3 +11,4 @@ config.json
 # Local runtime output
 *.log
 *.pid
+.idea/
