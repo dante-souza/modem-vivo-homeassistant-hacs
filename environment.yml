@@ -1,4 +1,4 @@
-name: modem-vivo
+name: modem-vivo-homeassistant-hacs
 channels:
   - conda-forge
   - nodefaults

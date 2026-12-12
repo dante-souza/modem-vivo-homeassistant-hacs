@@ -2,65 +2,51 @@
 .DEFAULT_GOAL := help
 
 CONDA ?= conda
-override PROJECT_ENV := modem-vivo
 IP ?= 192.168.15.1
 USUARIO ?= admin
-
-ifeq ($(OS),Windows_NT)
-ENV_PYTHON := $(CONDA_PREFIX)/python.exe
-else
-ENV_PYTHON := $(CONDA_PREFIX)/bin/python
-endif
 
 .PHONY: help setup env check-env install doctor check probe version
 
 help:
 	@echo Modem Vivo - comandos operacionais
-	@echo "  make setup      Prepara Conda e instala dependencias via uv"
-	@echo "  make env        Cria/atualiza ambiente Conda"
-	@echo "  make check-env  Valida o ambiente Conda ativo"
+	@echo "  make env        Cria/atualiza ambiente Conda, se necessario"
+	@echo "  make setup      Instala dependencias no ambiente ativo"
+	@echo "  make check-env  Recusa Python bare e Conda base"
 	@echo "  make install    Instala requirements.txt via uv"
-	@echo "  make doctor     Exibe versoes e interpretador efetivo"
+	@echo "  make doctor     Exibe versoes"
 	@echo "  make check      Valida sintaxe Python e dependencias"
 	@echo "  make probe      Executa sonda GPON interativa"
 	@echo "  make version    Exibe branch e commit atual"
-	@echo "  Ambiente: $(PROJECT_ENV) | IP=$(IP) | USUARIO=$(USUARIO)"
-
-setup: env
-	$(CONDA) run --no-capture-output --name "$(PROJECT_ENV)" $(MAKE) install
-	@echo "Execute conda activate $(PROJECT_ENV) antes dos demais targets."
 
 env:
-	$(CONDA) env update --name "$(PROJECT_ENV)" --file environment.yml
+	$(CONDA) env update --file environment.yml
+
+setup: install
 
 check-env:
-ifneq ($(CONDA_DEFAULT_ENV),$(PROJECT_ENV))
-	$(error Ambiente Conda incorreto. Execute: conda activate $(PROJECT_ENV))
-endif
 ifeq ($(strip $(CONDA_PREFIX)),)
-	$(error CONDA_PREFIX ausente. Execute: conda activate $(PROJECT_ENV))
+	$(error Nenhum ambiente Conda ativo. Execute conda activate)
 endif
-ifneq ($(strip $(VIRTUAL_ENV)),)
-	$(error VIRTUAL_ENV ativo. Desative o venv antes de continuar)
+ifeq ($(strip $(CONDA_DEFAULT_ENV)),base)
+	$(error Ambiente base nao permitido. Ative o ambiente do projeto)
 endif
-	@echo "Ambiente Conda OK: $(PROJECT_ENV)"
-	@echo "Prefixo: $(CONDA_PREFIX)"
+	@echo "Ambiente Conda OK: $(CONDA_DEFAULT_ENV)"
 
 install: check-env
-	uv pip install --python "$(ENV_PYTHON)" -r requirements.txt
+	uv pip install -r requirements.txt
 
 doctor: check-env
 	$(CONDA) --version
-	"$(ENV_PYTHON)" --version
+	python --version
 	uv --version
-	uv pip show --python "$(ENV_PYTHON)" requests
+	uv pip show requests
 
 check: check-env
-	"$(ENV_PYTHON)" -m compileall -q modem_vivo custom_components/modem_vivo probe_gpon.py
-	uv pip check --python "$(ENV_PYTHON)"
+	python -m compileall -q modem_vivo custom_components/modem_vivo probe_gpon.py
+	uv pip check
 
 probe: check-env
-	"$(ENV_PYTHON)" probe_gpon.py --ip "$(IP)" --usuario "$(USUARIO)"
+	python probe_gpon.py --ip "$(IP)" --usuario "$(USUARIO)"
 
 version:
 	git status -sb

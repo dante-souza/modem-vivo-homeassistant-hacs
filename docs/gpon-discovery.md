@@ -18,16 +18,16 @@ Validar o cliente upstream, destinado ao Askey RTF8225VW, em outros modelos/firm
 Na raiz do fork, com Conda e GNU Make disponíveis no PATH (PowerShell ou Linux):
 
 ```sh
+conda activate modem-vivo-homeassistant-hacs
 make setup
-conda activate modem-vivo
 make doctor
 make check
 make probe IP=192.168.15.1
 ```
 
-O ambiente `modem-vivo` usa Python 3.12 e uv, instalados pelo Conda. `make setup` prepara o ambiente e executa `make install` dentro dele por meio de `conda run`. O shell pai não é ativado automaticamente.
+O ambiente Conda normalmente tem o nome do repositório (`modem-vivo-homeassistant-hacs`). Caso ainda não exista, `make env` pode criá-lo com Python 3.12 e uv via environment.yml. Caso já exista, basta ativá-lo e garantir que uv está instalado.
 
-Depois de ativar o ambiente, `make check-env` verifica `CONDA_DEFAULT_ENV`, `CONDA_PREFIX` e a ausência de `VIRTUAL_ENV`. Os targets install, doctor, check e probe dependem dessa validação e falham no base, em outro ambiente ou fora do Conda. A instalação e a verificação via uv recebem o caminho explícito do Python (python.exe no Windows, bin/python no Linux/macOS), sem executar Python para descobrir o caminho. O nome do ambiente é fixo neste projeto.
+O Makefile pressupõe um ambiente Conda já ativo. `make check-env` recusa apenas a ausência de CONDA_PREFIX (Python bare) e CONDA_DEFAULT_ENV igual a base. Não exige correspondência de nomes. Os targets install, setup, doctor, check e probe dependem dessa proteção. `make install` usa diretamente `uv pip install -r requirements.txt`. Não é uma proteção contra outros ambientes Conda ou contra um venv sobreposto; mantenha somente o ambiente do projeto ativo.
 
 O endereço padrão é 192.168.15.1, configurável por IP. O usuário padrão é admin, configurável por USUARIO. A senha é solicitada interativamente; não use redirecionamentos no target probe.
 
