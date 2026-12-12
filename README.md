@@ -70,12 +70,13 @@ Para desenvolvimento neste fork, use Conda e GNU Make:
 
 ```sh
 make setup
+conda activate modem-vivo
 make doctor
 make check
 make probe IP=192.168.15.1
 ```
 
-O Makefile usa o ambiente Conda `modem-vivo` (Python 3.12) e instala `requirements.txt` via uv. Consulte [a documentação da homologação GPON](docs/gpon-discovery.md). O coletor completo original continua disponível para uso local:
+O Makefile usa o ambiente Conda `modem-vivo` (Python 3.12) e instala `requirements.txt` via uv. Os targets de operação exigem o ambiente ativo e recusam base, outros ambientes e venvs ativos. Consulte [a documentação da homologação GPON](docs/gpon-discovery.md). O coletor completo original continua disponível para uso local:
 
 ```sh
 conda activate modem-vivo
